@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Ventas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 text-gray-800 font-sans">
+    <header class="bg-green-600 text-white p-4">
+      <div class="flex justify-between items-center">
+        <!-- Carrito -->
+        <div class="space-x-2 flex items-center">
+          <button
+            id="carritoBtn"
+            class="bg-white text-green-600 font-bold py-2 px-4 rounded shadow flex items-center gap-2"
+          >
+            🛒 <span id="carritoCantidad">0</span>
+          </button>
+        </div>
+
+        <!-- Título -->
+        <h1 class="text-3xl font-bold text-center flex-1">
+          Catálogo de Productos Tecnologicos
+        </h1>
+
+        <!-- Botón de inicio de sesión (a la derecha) -->
+        <a
+          href="/html/login.html"
+          class="bg-green-600 text-white px-4 py-2 rounded shadow hover:bg-green-700"
+        >
+          🔐 Iniciar sesión
+        </a>
+      </div>
+    </header>
+
+    <main class="p-6 max-w-7xl mx-auto">
+      <!-- Filtros -->
+      <div
+        class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4"
+      >
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Buscar producto..."
+          class="w-full md:w-1/2 p-2 border rounded"
+        />
+        <select id="categoryFilter" class="w-full md:w-1/4 p-2 border rounded">
+          <option value="todos">Todas las categorías</option>
+          <option value="Audifonos Bluetooth">Audifonos Bluetooth</option>
+          <option value="Audifonos">Audifonos cable</option>
+          <option value="cargadores">Cargadores</option>
+          <option value="Parlantes">Parlantes</option>
+          <option value="Pc">Pc</option>
+          <option value="streaming">Streaming</option>
+        </select>
+      </div>
+
+      <!-- Productos -->
+
+      <section
+        class="productGrid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+      >
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Audifono"
+          data-categoria="Audifonos Bluetooth"
+        >
+          <img
+            src="public/img/descarga.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Audifono Bluetooth xiaomi</h2>
+          <p class="text-gray-600 mb-2">Audifono xiaomi Aislador de ruido.</p>
+          <p class="text-green-600 font-bold text-xl mb-4">$99.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Audifonos"
+          data-categoria="Audifonos"
+        >
+          <img
+            src="public/img/pzx 1525.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Audifonos</h2>
+          <p class="text-gray-600 mb-2">Marca PZX cable plu Model 1525.</p>
+          <p class="text-green-600 font-bold text-xl mb-4">$16.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Audifonos Tipo Iphone"
+          data-categoria="Audifonos"
+        >
+          <img
+            src="public/img/pzx 1566.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Tipo Iphone</h2>
+          <p class="text-gray-600 mb-2">Audifonos Tipo Iphone Marca pzx.</p>
+          <p class="text-green-600 font-bold text-xl mb-4">$22.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Audifonos Tipo C"
+          data-categoria="Audifonos"
+        >
+          <img
+            src="public/img/pzx 1531.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Tipo C</h2>
+          <p class="text-gray-600 mb-2">Audifonos Cable Tipo C</p>
+          <p class="text-green-600 font-bold text-xl mb-4">$18.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+      </section>
+
+      <br />
+
+      <section
+        class="productGrid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+      >
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Cargador PZX P61"
+          data-categoria="cargadores"
+        >
+          <img
+            src="public/img/pxz p61.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Cargador PZX P61</h2>
+          <p class="text-gray-600 mb-2">
+            Cargador rápido para dispositivos móviles.
+          </p>
+          <p class="text-green-600 font-bold text-xl mb-4">$25.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Cargador PZX P13"
+          data-categoria="cargadores"
+        >
+          <img
+            src="public/img/pzx p13.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Cargador PZX P13</h2>
+          <p class="text-gray-600 mb-2">
+            Cargador rápido para dispositivos móviles 100w.
+          </p>
+          <p class="text-green-600 font-bold text-xl mb-4">$45.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Cargador PZX P67"
+          data-categoria="cargadores"
+        >
+          <img
+            src="public/img/pzx p67.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Cargador PZX P67</h2>
+          <p class="text-gray-600 mb-2">
+            Cargador rápido para dispositivos móviles.
+          </p>
+          <p class="text-green-600 font-bold text-xl mb-4">$35.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+      </section>
+
+      <br />
+
+      <section
+        class="productGrid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+      >
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Diadema"
+          data-categoria="Pc"
+        >
+          <img
+            src="public/img/G601_Audifonos_4.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">
+            Diadema tipo gamer Cable RF G601
+          </h2>
+          <p class="text-gray-600 mb-2">
+            Diadema para pc cable USB con luces laterales.
+          </p>
+          <p class="text-green-600 font-bold text-xl mb-4">$68.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Cargador PZX P13"
+          data-categoria="Pc"
+        >
+          <img
+            src="public/img/G503_Audifonos_1.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">
+            Diadema tipo gamer Cable RF G503
+          </h2>
+          <p class="text-gray-600 mb-2">
+            Diadema para pc cable USB con luces laterales.
+          </p>
+          <p class="text-green-600 font-bold text-xl mb-4">$65.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Cargador PZX P67"
+          data-categoria="Parlantes"
+        >
+          <img
+            src="public/img/parlante MS1954BT.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Parlante Multicolor MS1954BT</h2>
+          <p class="text-gray-600 mb-2">
+            Parlante Bluetooth portátil con gran calidad de sonido.
+          </p>
+          <p class="text-green-600 font-bold text-xl mb-4">$130.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Cargador PZX P67"
+          data-categoria="Parlantes"
+        >
+          <img
+            src="public/img/T&G 654.jpeg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Parlante T&G 654 Multicolor</h2>
+          <p class="text-gray-600 mb-2">
+            Parlante Bluetooth portátil con gran calidad de sonido.
+          </p>
+          <p class="text-green-600 font-bold text-xl mb-4">$70.000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+
+        <div
+          class="producto bg-white rounded-lg shadow p-4 min-h-[400px]"
+          data-nombre="Streaming"
+          data-categoria="streaming"
+        >
+          <img
+            src="public/img/cuentas.jpg"
+            alt="Producto"
+            class="rounded mb-4 mx-auto h-36 w-auto object-contain"
+          />
+          <h2 class="text-lg font-semibold">Cuentas Streaming</h2>
+          <p class="text-gray-600 mb-2">
+            Netflix, Amazon, Disney, IPTV, Plex, Paramoumt, Canva y Otros.
+            Pregunta a Los Asesores
+          </p>
+          <p class="text-green-600 font-bold text-xl mb-4">$0000</p>
+          <button
+            class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full"
+          >
+            Comprar
+          </button>
+        </div>
+      </section>
+
+      <!-- Botón flotante de WhatsApp -->
+      <div class="fixed bottom-6 right-6 z-50">
+        <div
+          id="menuAsesores"
+          class="hidden flex-col bg-white shadow-lg rounded-lg mb-2"
+        >
+          <a
+            href="https://wa.me/573154569213?text=Hola%20quiero%20más%20información%20sobre%20un%20producto"
+            target="_blank"
+            class="flex items-center px-4 py-2 hover:bg-green-100 border-b"
+          >
+            📱 Asesor 1
+          </a>
+          <a
+            href="https://wa.me/573212110750?text=Hola%20me%20puede%20ayudar%20con%20una%20compra"
+            target="_blank"
+            class="flex items-center px-4 py-2 hover:bg-green-100"
+          >
+            📱 Asesor 2
+          </a>
+        </div>
+
+        <!-- Botón con icono de WhatsApp -->
+        <button
+          id="btnWhatsapp"
+          class="bg-green-500 hover:bg-green-600 rounded-full w-14 h-14 flex items-center justify-center shadow-lg overflow-hidden"
+        >
+          <img src="public/img/whatsApp.png" alt="WhatsApp" class="w-10 h-10" />
+        </button>
+      </div>
+
+      <script>
+        const btnWhatsapp = document.getElementById("btnWhatsapp");
+        const menuAsesores = document.getElementById("menuAsesores");
+
+        btnWhatsapp.addEventListener("click", () => {
+          menuAsesores.classList.toggle("hidden");
+        });
+      </script>
+
+      <!-- Panel del carrito -->
+      <div
+        id="carritoPanel"
+        class="fixed top-0 left-0 w-80 h-full bg-white shadow-lg p-4 overflow-y-auto hidden z-50"
+      >
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold">Tu carrito</h2>
+          <div class="space-x-2">
+            <button
+              id="vaciarCarritoBtn"
+              class="bg-red-500 text-white px-3 py-1 rounded text-sm"
+            >
+              Vaciar
+            </button>
+            <button
+              id="cerrarCarrito"
+              class="bg-gray-500 text-white px-3 py-1 rounded text-sm"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+        <ul id="carritoLista" class="space-y-4"></ul>
+        <div
+          id="carritoTotal"
+          class="mt-4 text-right font-bold text-green-700 text-lg"
+        ></div>
+      </div>
+    </main>
+
+    <!-- Script de filtros y carrito -->
+    <script>
+      const searchInput = document.getElementById("searchInput");
+      const categoryFilter = document.getElementById("categoryFilter");
+      const products = document.querySelectorAll(".producto");
+      const carritoBtn = document.getElementById("carritoBtn");
+      const carritoPanel = document.getElementById("carritoPanel");
+      const cerrarCarrito = document.getElementById("cerrarCarrito");
+      const vaciarCarritoBtn = document.getElementById("vaciarCarritoBtn");
+      const carritoLista = document.getElementById("carritoLista");
+      const carritoCantidad = document.getElementById("carritoCantidad");
+      const carritoTotal = document.getElementById("carritoTotal");
+      let carrito = [];
+
+      // 🔍 Filtro
+      function filtrarProductos() {
+        const searchText = searchInput.value.toLowerCase();
+        const selectedCategory = categoryFilter.value;
+
+        products.forEach((product) => {
+          const nombre = product.dataset.nombre.toLowerCase();
+          const categoria = product.dataset.categoria;
+          const coincideNombre = nombre.includes(searchText);
+          const coincideCategoria =
+            selectedCategory === "todos" || categoria === selectedCategory;
+          product.style.display =
+            coincideNombre && coincideCategoria ? "block" : "none";
+        });
+      }
+
+      searchInput.addEventListener("input", filtrarProductos);
+      categoryFilter.addEventListener("change", filtrarProductos);
+
+      // 🛒 Agregar productos
+      document.querySelectorAll(".producto button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const producto = btn.closest(".producto");
+          const nombre = producto.querySelector("h2").textContent;
+          const precioTexto = producto.querySelector(".text-xl").textContent;
+          const precio = parseInt(precioTexto.replace(/\D/g, ""));
+
+          const existente = carrito.find((item) => item.nombre === nombre);
+          if (existente) {
+            existente.cantidad++;
+          } else {
+            carrito.push({ nombre, precio, cantidad: 1 });
+          }
+          actualizarCarrito();
+        });
+      });
+
+      // 💾 LocalStorage
+      function guardarCarrito() {
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+      }
+
+      function cargarCarrito() {
+        const data = localStorage.getItem("carrito");
+        if (data) {
+          carrito = JSON.parse(data);
+          actualizarCarrito();
+        }
+      }
+
+      // 🔄 Actualizar carrito
+      function actualizarCarrito() {
+        carritoLista.innerHTML = "";
+        let total = 0;
+
+        if (carrito.length === 0) {
+          carritoLista.innerHTML =
+            '<p class="text-center text-gray-500">Tu carrito está vacío</p>';
+        }
+
+        carrito.forEach((item, index) => {
+          total += item.precio * item.cantidad;
+          const li = document.createElement("li");
+          li.className = "flex justify-between items-center border p-2 rounded";
+          li.innerHTML = `
+          <div>
+            <p class="font-semibold">${
+              item.nombre
+            } <span class="text-sm text-gray-500">x${item.cantidad}</span></p>
+            <p class="text-green-600">$${(
+              item.precio * item.cantidad
+            ).toLocaleString()}</p>
+          </div>
+          <button onclick="eliminarDelCarrito(${index})" class="text-red-500 hover:text-red-700 text-lg">❌</button>
+        `;
+          carritoLista.appendChild(li);
+        });
+
+        carritoCantidad.textContent = carrito.reduce(
+          (acc, item) => acc + item.cantidad,
+          0
+        );
+        carritoTotal.textContent =
+          carrito.length > 0 ? `Total: $${total.toLocaleString()}` : "";
+        guardarCarrito();
+      }
+
+      function eliminarDelCarrito(index) {
+        carrito.splice(index, 1);
+        actualizarCarrito();
+      }
+
+      carritoBtn.addEventListener("click", () => {
+        carritoPanel.classList.remove("hidden");
+      });
+
+      cerrarCarrito.addEventListener("click", () => {
+        carritoPanel.classList.add("hidden");
+      });
+
+      vaciarCarritoBtn.addEventListener("click", () => {
+        carrito = [];
+        actualizarCarrito();
+      });
+
+      cargarCarrito();
+    </script>
+
+    <!-- footer -->
+    <footer class="bg-gray-200 text-gray-700 py-6">
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between px-4"
+      >
+        <p class="text-sm text-center md:text-left">
+          © 2025 - Catálogo creado por Jorkescode
+        </p>
+
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <!-- Facebook -->
+          <a
+            href="https://facebook.com"
+            target="_blank"
+            aria-label="Facebook"
+            class="bg-white p-2 rounded-full shadow-md hover:bg-blue-600 hover:text-white transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              class="w-6 h-6"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-2.9h2v-2.2c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2v1.9h2.6l-.4 2.9h-2.2v7A10 10 0 0 0 22 12z"
+              />
+            </svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            aria-label="LinkedIn"
+            class="bg-white p-2 rounded-full shadow-md hover:bg-blue-700 hover:text-white transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              class="w-6 h-6"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 8.98h4v12H3v-12zm7.5 0h3.6v1.6h.1c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.7h-4v-6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v6.1h-4v-12z"
+              />
+            </svg>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            href="https://youtube.com"
+            target="_blank"
+            aria-label="YouTube"
+            class="bg-white p-2 rounded-full shadow-md hover:bg-red-600 hover:text-white transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="currentColor"
+              class="w-6 h-6"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M21.8 8s-.2-1.4-.8-2c-.7-.8-1.5-.8-1.9-.9C16.5 5 12 5 12 5h-.1s-4.5 0-7.1.1c-.4 0-1.2.1-1.9.9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.6c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.7.8 1.6.8 2 .9 1.5.1 6.1.1 6.1.1s4.5 0 7.1-.1c.4 0 1.2-.1 1.9-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.6c0-1.6-.2-3.2-.2-3.2zM10 14.7V9.3l5.2 2.7-5.2 2.7z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-sm transition-all duration-300 hover:shadow-xl">
+    <h2 class="text-2xl font-bold mb-6 text-center text-green-600">Crear Cuenta</h2>
+
+    <form id="registroForm" class="space-y-4">
+      <!-- Nombre -->
+      <div>
+        <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre completo</label>
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Tu nombre"
+          required
+          class="mt-1 block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+        />
+      </div>
+
+      <!-- Correo -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="usuario@ejemplo.com"
+          required
+          class="mt-1 block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+        />
+      </div>
+
+      <!-- Contraseña -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="••••••"
+          required
+          class="mt-1 block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+        />
+      </div>
+
+      <!-- Rol -->
+      <div>
+        <label for="rol" class="block text-sm font-medium text-gray-700">Rol</label>
+        <select
+          id="rol"
+          required
+          class="mt-1 block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+        >
+          <option value="">Selecciona un rol</option>
+          <option value="cliente">Cliente</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </div>
+
+      <!-- Imagen de perfil -->
+      <div>
+        <label for="imagen" class="block text-sm font-medium text-gray-700">Imagen de perfil</label>
+        <input
+          type="file"
+          id="imagen"
+          accept="image/*"
+          class="mt-1 block w-full p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-green-500"
+        />
+      </div>
+
+      <!-- Botón -->
+      <button
+        type="submit"
+        class="w-full bg-gradient-to-r from-green-500 to-green-700 text-white py-2 rounded-lg hover:from-green-600 hover:to-green-800 font-bold transition duration-300"
+      >
+        Registrarse
+      </button>
+    </form>
+
+    <p id="mensaje" class="mt-4 text-center text-sm text-red-500"></p>
+
+    <!-- Enlace para volver al login -->
+    <p class="mt-6 text-center text-sm text-gray-600">
+      ¿Ya tienes cuenta?
+      <a href="login.html" class="text-green-600 font-semibold hover:underline">Inicia sesión aquí</a>
+    </p>
+  </div>
+
+  <script>
+  const registroForm = document.getElementById('registroForm');
+  const mensaje = document.getElementById('mensaje');
+
+  registroForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const rol = document.getElementById('rol').value;
+    const imagen = document.getElementById('imagen').files[0];
+
+    mensaje.textContent = '';
+
+    if (!nombre || !email || !password || !rol) {
+      mensaje.textContent = 'Por favor completa todos los campos.';
+      mensaje.classList.add('animate-shake');
+      setTimeout(() => mensaje.classList.remove('animate-shake'), 400);
+      return;
+    }
+
+    try {
+      const response = await fetch('registro.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, email, password, rol })
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        alert('Registro exitoso 🎉');
+        window.location.href = 'login.html';
+      } else {
+        mensaje.textContent = data.message || 'No se pudo registrar ❌';
+        mensaje.classList.add('animate-shake');
+        setTimeout(() => mensaje.classList.remove('animate-shake'), 400);
+      }
+    } catch (error) {
+      mensaje.textContent = 'Error de conexión con el servidor.';
+      mensaje.classList.add('animate-shake');
+      setTimeout(() => mensaje.classList.remove('animate-shake'), 400);
+    }
+  });
+  </script>
+
+</body>
+</html>
